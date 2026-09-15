@@ -4,7 +4,7 @@ import { Image, getImage } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkGrid from "@/components/WorkGrid.astro";
 import Icon from "@/components/Icon.astro";
-import { FadeIn, FadeHover } from "@/components/motion";
+import { FadeIn } from "@/components/motion";
 
 export async function getStaticPaths() {
   const works = await getCollection("work");
@@ -84,6 +84,7 @@ const structuredData = [
       <div class="work-hero">
         <a class="detail-crumb" href="/work/">Volver al portafolio</a>
         <h1>{work.data.title}</h1>
+        <p class="project-intro">{work.data.summary}</p>
         <Image
           src={work.data.coverImage}
           alt={work.data.coverAlt}
@@ -108,20 +109,32 @@ const structuredData = [
     </FadeIn>
     <FadeIn>
       <div class="detail-sections">
-        <section>
-          <h2>El encargo</h2>
-          <p>{work.data.brief ?? work.data.summary}</p>
-        </section>
-        <section>
-          <h2>La solución</h2>
-          <p>{work.data.solution ?? work.data.summary}</p>
-        </section>
-        <section>
-          <h2>Entregables</h2>
-          <ul>
-            {work.data.deliverables.map((item) => <li>{item}</li>)}
-          </ul>
-        </section>
+        {
+          work.data.brief && (
+            <section>
+              <h2>El encargo</h2>
+              <p>{work.data.brief}</p>
+            </section>
+          )
+        }
+        {
+          work.data.solution && (
+            <section>
+              <h2>La solución</h2>
+              <p>{work.data.solution}</p>
+            </section>
+          )
+        }
+        {
+          work.data.deliverables.length > 0 && (
+            <section>
+              <h2>Entregables</h2>
+              <ul>
+                {work.data.deliverables.map((item) => <li>{item}</li>)}
+              </ul>
+            </section>
+          )
+        }
         {
           work.data.credits.length > 0 && (
             <section>
@@ -194,42 +207,34 @@ const structuredData = [
 
             return (
               <li class:list={["gallery-item", { "gallery-item--featured": isFeatured }]}>
-                <FadeHover delay={index * 0.06} hoverScale={1.02} hoverY={-3} className="gallery-fill">
-                  <button
-                    class="gallery-button"
-                    type="button"
-                    data-lightbox-trigger
-                    data-src={image.zoomSrc}
-                    data-alt={image.alt}
-                    data-caption={image.caption ?? image.alt}
-                    aria-label={`Abrir imagen: ${image.caption ?? image.alt}`}
-                  >
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.src.width}
-                      height={image.src.height}
-                      widths={[480, 800, 1200]}
-                      sizes={gallerySizes}
-                      quality={72}
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                    />
-                  </button>
-                </FadeHover>
+                <button
+                  class="gallery-button"
+                  type="button"
+                  data-lightbox-trigger
+                  data-src={image.zoomSrc}
+                  data-alt={image.alt}
+                  data-caption={image.caption ?? image.alt}
+                  aria-label={`Abrir imagen: ${image.caption ?? image.alt}`}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.src.width}
+                    height={image.src.height}
+                    widths={[480, 800, 1200]}
+                    sizes={gallerySizes}
+                    quality={72}
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                  />
+                </button>
               </li>
             );
           })
         }
       </ul>
     </section>
-    <FadeIn>
-      <section class="copy-stack detail-summary">
-        <h2>Resumen</h2>
-        <p>{work.data.summary}</p>
-      </section>
-    </FadeIn>
     <section>
       <FadeIn>
         <h2 class="kicker">Más proyectos</h2>

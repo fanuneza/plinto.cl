@@ -5,7 +5,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkGrid from "@/components/WorkGrid.astro";
 import ServiceList from "@/components/ServiceList.astro";
 import Icon from "@/components/Icon.astro";
-import { FadeIn } from "@/components/motion";
 import stoneHeroLeft from "@/assets/images/decorative/stone-hero-left.png";
 import stoneHeroRight from "@/assets/images/decorative/stone-hero-right.png";
 import stoneStack from "@/assets/images/decorative/stone-stack.png";
@@ -13,32 +12,28 @@ import stoneStack from "@/assets/images/decorative/stone-stack.png";
 const works = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 const services = [
   {
-    icon: "dna",
     title: "Identidad de marca",
-    body: "Desarrollo de identidad de marca con un lenguaje visual cohesivo que resuene con su público objetivo.",
-    points: ["Narrativa", "Estrategia de Marca", "Identidad Visual"],
+    body: "Construimos una narrativa y un lenguaje visual coherentes con el valor de tu marca.",
+    points: ["Narrativa", "Estrategia de marca", "Identidad visual"],
   },
   {
-    icon: "mobile",
     title: "Estrategias en redes",
-    body: "Creación de estrategia y material para difusión de proyectos y productos en RRSS, newsletters y web.",
-    points: ["Estrategia por usuario y canales", "Creación de Contenido Orgánico", "Creación de Contenido Pagado"],
+    body: "Definimos cómo comunicar tus proyectos y productos en redes sociales, newsletters y web.",
+    points: ["Estrategia por audiencia y canal", "Contenido orgánico", "Contenido pagado"],
   },
   {
-    icon: "image",
     title: "Creación de contenido",
-    body: "Creación de packs de contenido audiovisual y editorial para distintos medios y difusión según objetivos del cliente.",
+    body: "Creamos contenido audiovisual y editorial para dar forma a las historias de tu marca.",
     points: [
-      "Producción Audiovisual: Fotografía, Video, Visualización 3D, Ilustraciones",
-      "Artículos y Posts - SEO",
+      "Fotografía, video, visualización 3D e ilustración",
+      "Artículos y publicaciones con enfoque SEO",
       "Newsletters",
     ],
   },
   {
-    icon: "cluster",
     title: "Consultorías",
     body: "Apoyamos el crecimiento de tu marca o proyecto desde el ángulo que necesites.",
-    points: ["Campañas de difusión y awareness", "Visión y misión de empresa", "Captación de nuevos clientes"],
+    points: ["Campañas de difusión", "Visión y misión de empresa", "Captación de nuevos clientes"],
   },
 ] as const;
 ---
@@ -74,42 +69,33 @@ const services = [
       fetchpriority="low"
     />
     <div class="hero-content">
-      <h1 class="hero-fade-in" style="--hero-delay: 0s">plinto</h1>
-      <p class="tagline hero-fade-in" style="--hero-delay: 0.15s">estrategia de marca y contenido</p>
-      <div class="scroll-cue hero-fade-in" style="--hero-delay: 0.3s">
-        <span>Conoce Plinto</span>
-        <a href="#somos" aria-label="Ir a la sección sobre Plinto"><Icon name="arrow-down" size={18} /></a>
-      </div>
+      <h1>plinto</h1>
+      <p class="tagline">Estrategia de marca y contenido<br />para arquitectura y construcción</p>
+      <a class="hero-action" href="#proyectos">Explora nuestro trabajo<Icon name="arrow-down" size={20} /></a>
     </div>
   </section>
 
-  <FadeIn onLoad>
-    <section class="brand-intro page-section">
-      <div class="brand-intro-inner">
-        <h2>Elevamos la identidad de tu marca desde la narrativa, la estética visual y el contenido creativo</h2>
-        <Icon name="asterisk" size={24} class="asterisk" />
-        <div class="intro-services">
-          <p>
-            <strong>Identidad de marca</strong><br />Construimos identidad de marca y rescatamos el valor intrínseco.
-          </p>
-          <p><strong>Narrativa</strong><br />Traducimos la esencia de una marca en una narrativa potente.</p>
-          <p><strong>Marketing de contenidos</strong><br />Creamos contenido que posiciona y comunica.</p>
-        </div>
+  <section id="proyectos" class="portfolio-section page-section" aria-labelledby="portfolio-title">
+    <div class="portfolio-head source-head">
+      <div>
+        <h2 id="portfolio-title" class="kicker">Proyectos seleccionados</h2>
+        <p class="intro-copy">
+          Una mirada editorial aplicada a un objetivo comercial. Proyectos y campañas realizadas para ArchDaily y
+          clientes privados.
+        </p>
       </div>
-    </section>
-  </FadeIn>
+      <a class="round-link" href="/work/"
+        ><span>Ver todos los proyectos</span><span class="round-link__arrow" aria-hidden="true"
+          ><Icon name="arrow-right" size={20} /></span
+        ></a
+      >
+    </div>
+    <WorkGrid items={works} limit={4} />
+  </section>
 
-  <FadeIn>
-    <section id="somos" class="somos-section page-section">
-      <div class="somos-inner">
-        <h2>Somos Plinto</h2>
-        <div class="definition">
-          <p>Del lat. <em>plinthus</em>, y este del gr. πλίνθος <em>plínthos</em>;</p>
-          <ol>
-            <li>base que sostiene y eleva un pilar o estructura</li>
-            <li>estructura fundamental sobre la que se desarrolla y sostiene una identidad clara y coherente</li>
-          </ol>
-        </div>
+  <section id="somos" class="somos-section page-section" aria-labelledby="studio-title">
+    <div class="somos-inner">
+      <div class="studio-material">
         <Image
           class="stacked-stone"
           src={stoneStack}
@@ -122,99 +108,40 @@ const services = [
           fetchpriority="low"
           decoding="async"
         />
-        <div class="somos-copy">
-          <p>
-            No venimos del marketing tradicional, sino de la arquitectura, la observación y el contenido creativo. Y
-            desde ahí, proponemos otra forma de habitar el marketing y la comunicación: elevar la conversación, darle
-            forma a la identidad de quienes construyen ciudad y recordar que detrás de cada proyecto hay una historia
-            que merece ser bien contada.
-          </p>
-          <p>
-            En un mundo saturado de imágenes sin relato, la narrativa clara y visual es un acto de posicionamiento y
-            observamos este panorama como agentes culturales. Plinto es un estudio de estrategia, contenido y
-            comunicación que construye marcas relevantes en el mundo de la arquitectura y la construcción a través de
-            una narrativa coherente y distintiva.
-          </p>
-        </div>
+        <p>Plinto: la base que sostiene y eleva una estructura.</p>
       </div>
-    </section>
-  </FadeIn>
-
-  <FadeIn>
-    <section class="portfolio-section page-section">
-      <div class="portfolio-head source-head">
-        <div>
-          <h2 class="kicker">Portafolio</h2>
-          <p class="intro-copy">
-            Colección de proyectos y campañas realizadas entre 2012 y 2025 para ArchDaily y clientes privados.
-          </p>
-          <p class="intro-copy small-copy">
-            Contamos con más de 13 años de experiencia en creación de contenido para marcas relacionadas a la
-            arquitectura y construcción otorgando una mirada editorial aplicada a un objetivo comercial.
-          </p>
-        </div>
-        <a class="round-link" href="/work/"
-          ><span>Ver todos los proyectos</span><span class="round-link__arrow" aria-hidden="true"
-            ><Icon name="arrow-right" size={14} /></span
+      <div class="somos-copy">
+        <h2 id="studio-title">Desde la arquitectura, otra mirada a la comunicación</h2>
+        <p>
+          No venimos del marketing tradicional, sino de la arquitectura, la observación y el contenido creativo. Detrás
+          de cada proyecto hay una historia que merece ser bien contada.
+        </p>
+        <p>
+          Construimos marcas relevantes en el mundo de la arquitectura y la construcción a través de una narrativa
+          coherente y distintiva.
+        </p>
+        <a class="round-link" href="/about/"
+          ><span>Conoce el estudio</span><span class="round-link__arrow" aria-hidden="true"
+            ><Icon name="arrow-right" size={20} /></span
           ></a
         >
       </div>
-      <WorkGrid items={works} limit={4} />
-    </section>
-  </FadeIn>
+    </div>
+  </section>
 
-  <FadeIn>
-    <section class="services-section page-section">
-      <div class="center-head">
-        <h2>Qué creamos</h2>
-        <p>
-          Especialistas en traducir el conocimiento técnico en una comunicación clara y accesible que combina la
-          creatividad y la estética con un sentido mayor y coherente. Trabajamos con una mirada editorial aplicada a un
-          objetivo comercial.
-        </p>
-      </div>
-      <ServiceList items={services} headingLevel="h3" />
-    </section>
-  </FadeIn>
-
-  <FadeIn>
-    <section class="audience-section page-section">
-      <div class="center-head">
-        <h2>Áreas y clientes</h2>
-        <p>Cómo ayudamos a distintos agentes del rubro.</p>
-      </div>
-      <div class="audience-grid">
-        <FadeIn>
-          <article>
-            <h3>Arquitectos independientes o estudios de arquitectura</h3>
-            <p>
-              <strong>Impulsamos la difusión de tu trabajo, rescatando la esencia de tu obra.</strong> Creamos una narrativa
-              coherente que comunica tu visión, fortalece tu identidad de marca y gestiona estratégicamente los canales digitales
-              para posicionar tu estudio y tus proyectos.
-            </p>
-          </article>
-        </FadeIn>
-        <FadeIn delay={0.08}>
-          <article>
-            <h3>Empresas y marcas de materiales de construcción</h3>
-            <p>
-              Traducimos el valor técnico de tus productos en un <strong>relato claro y atractivo.</strong> Te ayudamos a
-              conectar con arquitectos, constructoras y especificadores mediante una estrategia de marca, contenido visual
-              y digital que pone en valor tu propuesta.
-            </p>
-          </article>
-        </FadeIn>
-        <FadeIn delay={0.16}>
-          <article>
-            <h3>Inmobiliarias y corredoras de propiedades</h3>
-            <p>
-              Promovemos proyectos desde una mirada <strong>arquitectónica y estratégica.</strong> Creamos contenido atractivo,
-              profesional y coherente que comunica el valor del diseño, potencia la identidad de cada proyecto y mejora la
-              conversión de tu comunicación digital.
-            </p>
-          </article>
-        </FadeIn>
-      </div>
-    </section>
-  </FadeIn>
+  <section class="services-section page-section" aria-labelledby="services-title">
+    <div class="center-head">
+      <h2 id="services-title">Qué creamos</h2>
+      <p>
+        Traducimos el conocimiento técnico en una comunicación clara y accesible. Trabajamos con estudios de
+        arquitectura, marcas de materiales, inmobiliarias y corredoras.
+      </p>
+    </div>
+    <ServiceList items={services} headingLevel="h3" />
+    <a class="round-link section-action" href="/service/"
+      ><span>Encuentra el enfoque para tu proyecto</span><span class="round-link__arrow" aria-hidden="true"
+        ><Icon name="arrow-right" size={20} /></span
+      ></a
+    >
+  </section>
 </BaseLayout>

@@ -39,11 +39,6 @@ const people = [
     ],
   },
 ];
-
-const collaborators = [
-  { role: "Especialista en redes sociales", name: "Pronto" },
-  { role: "Editor de contenidos", name: "Pronto" },
-];
 ---
 
 <BaseLayout
@@ -111,19 +106,4 @@ const collaborators = [
       }
     </div>
   </section>
-  <FadeIn>
-    <section class="collaborators-section page-section">
-      <h2>Socios colaboradores</h2>
-      <div class="collaborators-grid">
-        {
-          collaborators.map((person) => (
-            <article>
-              <p>{person.role}</p>
-              <h3 class="is-placeholder">{person.name}</h3>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-  </FadeIn>
 </BaseLayout>

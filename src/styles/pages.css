@@ -186,25 +186,10 @@
   text-align: left;
 }
 
-.detail-summary {
+.project-intro {
   max-width: 65ch;
-  margin: 0 auto;
-}
-
-.detail-summary h2 {
-  margin: 0 0 34px;
+  margin: 0;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.detail-summary p {
-  color: var(--text);
-  font-size: 18px;
-  line-height: 1.5;
 }
 
 /* ─── Gallery + lightbox ─────────────────────────────────────────────────── */
@@ -227,10 +212,6 @@
 .gallery-item--featured {
   grid-column: 1 / -1;
   aspect-ratio: 2.05;
-}
-
-.gallery-fill {
-  height: 100%;
 }
 
 .gallery-button {
@@ -442,47 +423,6 @@
   line-height: var(--text-leading);
 }
 
-.collaborators-section h2 {
-  margin: 0 0 var(--space-8);
-  color: var(--text);
-  font-size: var(--type-subheading);
-  line-height: 1.05;
-  font-weight: 500;
-}
-
-.collaborators-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 350px));
-  gap: var(--grid-gap);
-}
-
-.collaborators-grid p {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.35;
-}
-
-.collaborators-grid h3 {
-  margin: 0;
-  color: var(--text);
-  font-size: 22px;
-  line-height: 1.15;
-  font-weight: 700;
-}
-
-.collaborators-grid h3.is-placeholder {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.collaborators-grid span {
-  display: block;
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 18px;
-}
-
 /* ─── Contact page ───────────────────────────────────────────────────────── */
 
 .contact-section {
@@ -491,7 +431,7 @@
 
 .contact-intro {
   max-width: 48ch;
-  margin: 0 0 var(--space-16);
+  margin: 0 0 var(--space-6);
   font-size: var(--type-subheading);
   line-height: 1.4;
 }
@@ -503,6 +443,14 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.contact-guidance {
+  max-width: 65ch;
+  margin: 0 0 var(--space-12);
+  color: var(--muted);
+  font-size: var(--type-body);
+  line-height: var(--text-leading);
 }
 
 .contact-links li {

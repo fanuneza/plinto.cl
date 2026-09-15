@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SectionTitle from "@/components/SectionTitle.astro";
 import ServiceList from "@/components/ServiceList.astro";
+import Icon from "@/components/Icon.astro";
 import { FadeIn } from "@/components/motion";
 
 const items = [
@@ -45,11 +46,6 @@ const items = [
       "Contenido gráfico y editorial para difusión de obras municipales, culturales, gubernamentales, etc",
     ],
   },
-  {
-    icon: "asterisk",
-    title: "Nota al pie",
-    body: "Plinto se dedica principalmente a la creación de estrategia e identidad de marca/proyectos/productos.\n\nNo somos una agencia de mantención de redes sociales, sin embargo, estamos abiertos a conversar y definir el plan de acción específico para tu caso.\n\nSi tienes dudas, ¡escríbenos!",
-  },
 ] as const;
 ---
 
@@ -63,5 +59,19 @@ const items = [
   </FadeIn>
   <section class="page-section">
     <ServiceList items={items} />
+    <section class="service-scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">Un enfoque para tu proyecto</h2>
+      <div>
+        <p>
+          Nos enfocamos en estrategia, identidad y contenido para marcas, proyectos y productos. La mantención diaria de
+          redes sociales no es nuestro servicio principal; conversemos para definir el alcance que necesitas.
+        </p>
+        <a class="round-link" href="/contact/"
+          ><span>Conversemos sobre tu proyecto</span><span class="round-link__arrow" aria-hidden="true"
+            ><Icon name="arrow-right" size={20} /></span
+          ></a
+        >
+      </div>
+    </section>
   </section>
 </BaseLayout>

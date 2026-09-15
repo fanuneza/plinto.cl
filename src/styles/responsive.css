@@ -10,7 +10,7 @@
   }
 
   .hero {
-    min-height: 560px;
+    min-height: 540px;
   }
 
   .source-head > div {
@@ -23,10 +23,6 @@
 
   .hero-stone--right {
     right: 0;
-  }
-
-  .audience-grid {
-    gap: var(--space-6);
   }
 }
 
@@ -124,7 +120,7 @@
   }
 
   .hero {
-    min-height: 520px;
+    min-height: 570px;
     align-items: start;
     padding: var(--space-16) var(--page-inset) var(--space-12);
   }
@@ -141,19 +137,19 @@
     font-size: 16px;
   }
 
-  .scroll-cue {
-    margin-top: 144px;
+  .hero-action {
+    margin-top: 160px;
   }
 
   .hero-stone--left {
     width: 130px;
-    top: 240px;
+    top: 270px;
     left: var(--space-2);
   }
 
   .hero-stone--right {
     width: 112px;
-    top: 280px;
+    top: 300px;
     right: var(--space-2);
   }
 
@@ -235,10 +231,6 @@
     aspect-ratio: 1.1;
   }
 
-  .detail-summary p {
-    font-size: 18px;
-  }
-
   .portfolio-head {
     align-items: start;
     flex-direction: column;
@@ -289,31 +281,9 @@
     grid-template-columns: 1fr;
   }
 
-  .service-page .service-item:last-child {
+  .service-scope {
     padding: var(--space-6);
-  }
-
-  .service-page .service-item:last-child .service-item-inner {
     grid-template-columns: 1fr;
-  }
-
-  .service-page .service-item:last-child p {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .brand-intro-inner {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
-  }
-
-  .asterisk {
-    margin: 0;
-  }
-
-  .intro-services {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
   }
 
   .somos-inner h2 {
@@ -332,7 +302,7 @@
 
   .somos-copy {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 1;
   }
 
   .source-head > div {
@@ -341,11 +311,6 @@
 
   .round-link {
     align-self: start;
-  }
-
-  .audience-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
   }
 
   .about-context,
@@ -367,16 +332,8 @@
     justify-self: center;
   }
 
-  .collaborators-grid {
-    grid-template-columns: 1fr;
-  }
-
   .contact-links {
     grid-template-columns: 1fr;
     gap: var(--space-8);
-  }
-
-  .contact-intro {
-    margin-bottom: var(--space-12);
   }
 }

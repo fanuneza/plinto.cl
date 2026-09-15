@@ -1,7 +1,7 @@
 ---
-import ServiceIcon from "./ServiceIcon.astro";
-import { FadeIn } from "./motion";
-import type { IconName } from "./Icon.astro";
+import ServiceIcon from "@/components/ServiceIcon.astro";
+import { FadeIn } from "@/components/motion";
+import type { IconName } from "@/components/Icon.astro";
 
 interface Item {
   number?: string;
@@ -17,7 +17,6 @@ interface Props {
 }
 
 const { items, headingLevel = "h2" } = Astro.props;
-const fallbackIcons = ["house", "building", "tree", "lightbulb", "asterisk"] as const;
 const Heading = headingLevel;
 ---
 
@@ -26,7 +25,7 @@ const Heading = headingLevel;
     items.map((item, index) => (
       <li class="service-item">
         <FadeIn delay={index * 0.08} className="service-item-inner">
-          <ServiceIcon name={item.icon ?? fallbackIcons[index % fallbackIcons.length]} />
+          {item.icon && <ServiceIcon name={item.icon} />}
           {item.number && <p class="service-number">{item.number}</p>}
           <Heading>{item.title}</Heading>
           {item.body && <p>{item.body}</p>}
