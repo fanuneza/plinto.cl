@@ -14,6 +14,20 @@ const { items, limit, eagerFirst = false } = Astro.props;
 const visible = limit ? items.slice(0, limit) : items;
 const cardSizes =
   "(max-width: 436px) calc(100vw - 48px), (max-width: 809px) 89vw, (max-width: 1438px) calc(44.5vw - 12px), 628px";
+// Every card displays its cover in a fixed 1.51:1 box (.work-media { aspect-ratio:
+// 1.51 } + object-fit: cover). Generating the srcset at the SOURCE aspect ratio
+// makes portrait covers download pixels the CSS then crops away — Lighthouse
+// flagged up to 69% wasted bytes on the work grid. Emitting the intrinsic size at
+// the display ratio pre-crops each variant (sharp `cover`, centered) to exactly
+// what is rendered, so the visible crop is unchanged but far fewer bytes ship.
+//
+// Candidate widths are tuned to the rendered card box (≈312–720px CSS across
+// breakpoints) at common DPRs: 480 (small/low-DPR), 640 (desktop DPR1 ≈628px and
+// the 412px×1.75 mobile audit viewport ≈637px), 800 (tablet ≈720px, mobile DPR2
+// ≈728px), 1200 (high-DPR). The 640 step removes a demonstrated 637→800 over-fetch.
+const cardMediaWidth = 1200;
+const cardMediaHeight = 795; // round(1200 / 1.51) — matches .work-media aspect-ratio
+const cardMediaWidths = [480, 640, 800, 1200];
 ---
 
 <ul class="work-grid">
@@ -30,9 +44,9 @@ const cardSizes =
                 <Image
                   src={item.data.coverImage}
                   alt={item.data.coverAlt}
-                  width={item.data.coverImage.width}
-                  height={item.data.coverImage.height}
-                  widths={[480, 800, 1200]}
+                  width={cardMediaWidth}
+                  height={cardMediaHeight}
+                  widths={cardMediaWidths}
                   sizes={cardSizes}
                   loading={isEager ? "eager" : "lazy"}
                   decoding="async"

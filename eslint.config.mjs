@@ -27,4 +27,12 @@ export default [
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
+  {
+    // Node CLI tooling under scripts/ (e.g. ping-indexnow.mjs) reports progress
+    // to stdout by design; the no-console guard is meant for app/browser code.
+    files: ["scripts/**/*.mjs"],
+    rules: {
+      "no-console": "off",
+    },
+  },
 ];

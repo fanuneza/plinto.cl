@@ -18,17 +18,28 @@ export const GET = createMarkdownEndpoint({
     const canonicalSlug = work.id.replace(/\.mdx$/, "");
     const match = canonicalSlug === slug || work.data.legacySlugs.includes(slug);
     if (!match) return null;
+
+    const { title, client, service, year, summary, seoDescription, brief, solution, deliverables } = work.data;
+
+    // The MDX sources carry their content in frontmatter, not a prose body, so
+    // compose a meaningful Markdown document from the structured fields. Only
+    // title/canonical/description survive as YAML frontmatter (the renderer's
+    // supported keys); everything else belongs in the body.
+    const sections: string[] = [summary];
+    if (brief) sections.push(`## El encargo\n\n${brief}`);
+    if (solution) sections.push(`## La solución\n\n${solution}`);
+    if (deliverables.length > 0) {
+      sections.push(`## Entregables\n\n${deliverables.map((item) => `- ${item}`).join("\n")}`);
+    }
+    sections.push(`## Ficha\n\n- Cliente: ${client}\n- Servicio: ${service}\n- Año: ${year}`);
+
     return {
       frontmatter: {
-        title: work.data.title,
+        title,
         canonical: `https://plinto.cl/work/${canonicalSlug}/`,
-        client: work.data.client,
-        service: work.data.service,
-        year: work.data.year,
-        description: work.data.seoDescription,
-        summary: work.data.summary,
+        description: seoDescription,
       },
-      body: work.body ?? "",
+      body: sections.join("\n\n"),
     };
   },
 });

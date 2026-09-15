@@ -26,3 +26,36 @@ jobs:
         run: npx playwright test
         env:
           PLAYWRIGHT_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+
+  # IndexNow must be pinged *after* the deployment is public, never at build
+  # time. Cloudflare Pages builds before it deploys, so a build-time submission
+  # reaches IndexNow before https://plinto.cl/<key>.txt and the updated pages
+  # are live — the cause of the observed HTTP 403. This job runs only for a
+  # successful *production* deployment; the script re-verifies the live key and
+  # submits only canonical plinto.cl URLs from the deployed sitemap, so preview
+  # hosts are never pinged.
+  ping-indexnow:
+    if: >
+      github.event.deployment_status.state == 'success' &&
+      (github.event.deployment_status.environment == 'production' ||
+       startsWith(github.event.deployment_status.environment_url, 'https://plinto.cl'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Bounded single submission; continue-on-error so a ping failure surfaces
+      # in logs without masking the deploy signal or blocking other jobs.
+      - name: Ping IndexNow (post-deployment)
+        run: node scripts/ping-indexnow.mjs
+        env:
+          INDEXNOW_SUBMIT: "true"
+        continue-on-error: true

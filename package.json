@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "playwright test",
-    "test:lighthouse": "lhci autorun"
+    "test:lighthouse": "lhci autorun",
+    "indexnow:ping": "node scripts/ping-indexnow.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

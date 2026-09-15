@@ -5,6 +5,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkGrid from "@/components/WorkGrid.astro";
 import Icon from "@/components/Icon.astro";
 import { FadeIn } from "@/components/motion";
+import { site } from "@/data/site";
 
 export async function getStaticPaths() {
   const works = await getCollection("work");
@@ -23,6 +24,10 @@ const currentSlug = Astro.params.slug;
 const isLegacySlug = currentSlug !== canonicalSlug;
 const hasFeaturedGalleryTile = canonicalSlug !== "casa-kddk";
 const canonicalPath = `/work/${canonicalSlug}/`;
+// Advertise the Markdown alternate only on the canonical, indexable page.
+// Legacy noindex aliases keep their `.md` endpoint for compatibility but do
+// not advertise it (their percent-encoded href never matches the decoded file).
+const markdownAlternateHref = isLegacySlug ? undefined : new URL(`/work/${canonicalSlug}.md`, site.url).toString();
 const pageTitle = isLegacySlug ? `${work.data.seoTitle} (ruta anterior)` : work.data.seoTitle;
 const pageDescription = isLegacySlug
   ? `Ruta anterior de ${work.data.title}. Esta versión se mantiene solo para compatibilidad y apunta al caso canónico de Plinto.`
@@ -78,6 +83,7 @@ const structuredData = [
   robots={isLegacySlug ? "noindex,follow,max-image-preview:large" : "index,follow,max-image-preview:large"}
   ogType="article"
   structuredData={structuredData}
+  markdownAlternateHref={markdownAlternateHref}
 >
   <article class="work-detail">
     <FadeIn>

@@ -19,6 +19,7 @@ interface Props {
   bodyClass?: string;
   schema?: Record<string, unknown>;
   titleTemplate?: string;
+  markdownAlternateHref?: string;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   bodyClass = "",
   schema,
   titleTemplate = "%s | Plinto",
+  markdownAlternateHref,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, site.url).toString();
@@ -73,6 +75,17 @@ for (const item of extraItems) {
   const { "@context": _ctx, ...node } = item as Record<string, unknown>;
   (baseGraph["@graph"] as Record<string, unknown>[]).push(node);
 }
+
+// Machine-readable Markdown alternate, advertised only by pages that have a
+// real `.md` endpoint (canonical work pages). Absolute URL; the global
+// `markdownAlternate` auto-emission is disabled in astro.config.mjs.
+const extraLinks = [
+  { rel: "icon", href: "/assets/favicon.ico", type: "image/x-icon" },
+  { rel: "manifest", href: "/site.webmanifest" },
+  { rel: "dns-prefetch", href: "https://instagram.com" },
+  { rel: "dns-prefetch", href: "https://linkedin.com" },
+  ...(markdownAlternateHref ? [{ rel: "alternate", type: "text/markdown", href: markdownAlternateHref }] : []),
+];
 ---
 
 <!doctype html>
@@ -99,12 +112,7 @@ for (const item of extraItems) {
       locale="es_CL"
       graph={baseGraph}
       twitter={{ card: "summary_large_image" }}
-      extraLinks={[
-        { rel: "icon", href: "/assets/favicon.ico", type: "image/x-icon" },
-        { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "dns-prefetch", href: "https://instagram.com" },
-        { rel: "dns-prefetch", href: "https://linkedin.com" },
-      ]}
+      extraLinks={extraLinks}
     />
 
     <link rel="preload" href="/assets/fonts/satoshi/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
