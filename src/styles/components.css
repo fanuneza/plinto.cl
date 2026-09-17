@@ -206,6 +206,35 @@
   line-height: 1.08;
 }
 
+.somos-inner .definition {
+  width: min(100%, 400px);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.somos-inner .definition p {
+  margin: 0 0 var(--space-4);
+  color: var(--text);
+  font-size: var(--type-body);
+  line-height: 1.4;
+}
+
+.somos-inner .definition ol {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+.somos-inner .definition li::marker {
+  color: var(--label);
+  font-weight: 500;
+}
+
 .round-link {
   display: inline-flex;
   align-items: center;
@@ -279,16 +308,10 @@
 
 .studio-material {
   display: grid;
+  align-content: center;
   justify-items: center;
   gap: var(--space-6);
-}
-
-.studio-material p {
-  max-width: 28ch;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-small);
-  text-align: center;
+  min-height: 100%;
 }
 
 .stacked-stone {
