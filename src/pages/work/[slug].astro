@@ -123,6 +123,27 @@ const structuredData = [
           </ul>
         </section>
         {
+          work.data.credits.length > 0 && (
+            <section>
+              <h2>Créditos</h2>
+              <ul class="detail-credits">
+                {work.data.credits.map((credit) => (
+                  <li>
+                    {credit.role}:{" "}
+                    {credit.url ? (
+                      <a href={credit.url} target="_blank" rel="noopener">
+                        {credit.name}
+                      </a>
+                    ) : (
+                      credit.name
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
           work.data.links.length > 0 && (
             <section>
               <h2>Enlaces</h2>

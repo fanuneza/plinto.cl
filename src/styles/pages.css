@@ -152,12 +152,22 @@
   border: 0;
 }
 
+.detail-credits {
+  list-style: none;
+}
+
+.detail-sections .detail-credits {
+  padding-left: 0;
+}
+
+.detail-credits a,
 .detail-links a {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.detail-credits a:hover,
 .detail-links a:hover {
   color: var(--muted);
 }

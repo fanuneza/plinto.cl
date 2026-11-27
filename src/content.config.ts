@@ -30,6 +30,15 @@ const work = defineCollection({
       brief: z.string().optional(),
       solution: z.string().optional(),
       deliverables: z.array(z.string()).default([]),
+      credits: z
+        .array(
+          z.object({
+            role: z.string(),
+            name: z.string(),
+            url: z.url().optional(),
+          })
+        )
+        .default([]),
       links: z
         .array(
           z.object({
