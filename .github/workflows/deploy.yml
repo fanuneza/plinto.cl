@@ -6,7 +6,9 @@ on:
 jobs:
   smoke-test:
     if: github.event.deployment_status.state == 'success'
-    runs-on: ubuntu-latest
+    # Pinned to match ci.yml: ubuntu-latest is Ubuntu 26.04, unsupported by
+    # Playwright 1.60's Chromium build.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
 
