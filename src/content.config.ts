@@ -25,6 +25,7 @@ const work = defineCollection({
       featured: z.boolean().default(false),
       order: z.number(),
       liveUrl: z.url().optional(),
+      videoUrl: z.url().optional(),
       legacySlugs: z.array(z.string()).default([]),
       brief: z.string().optional(),
       solution: z.string().optional(),

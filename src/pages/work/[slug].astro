@@ -43,6 +43,15 @@ const gallery = await Promise.all(
   }))
 );
 
+// Accepts youtube.com/watch?v=, youtu.be/ and youtube.com/shorts/ links.
+const youtubeId = (() => {
+  if (!work.data.videoUrl) return null;
+  const url = new URL(work.data.videoUrl);
+  if (url.hostname === "youtu.be") return url.pathname.slice(1);
+  if (url.pathname.startsWith("/shorts/") || url.pathname.startsWith("/embed/")) return url.pathname.split("/")[2];
+  return url.searchParams.get("v");
+})();
+
 const heroSizes = "(max-width: 436px) calc(100vw - 48px), (max-width: 1438px) 89vw, 1280px";
 const structuredData = [
   {
@@ -131,6 +140,25 @@ const structuredData = [
         }
       </div>
     </FadeIn>
+    {
+      youtubeId && (
+        <section>
+          <FadeIn>
+            <h2 class="kicker">Video</h2>
+            <div class="video-embed">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+                title={`Video de ${work.data.title}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              />
+            </div>
+          </FadeIn>
+        </section>
+      )
+    }
     <section>
       <FadeIn>
         <h2 class="kicker">El proyecto en imágenes</h2>
