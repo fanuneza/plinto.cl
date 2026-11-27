@@ -137,6 +137,16 @@
   padding-left: 20px;
 }
 
+.detail-links a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-links a:hover {
+  color: var(--muted);
+}
+
 .work-detail p,
 .work-detail li {
   font-size: 18px;

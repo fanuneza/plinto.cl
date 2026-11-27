@@ -29,6 +29,14 @@ const work = defineCollection({
       brief: z.string().optional(),
       solution: z.string().optional(),
       deliverables: z.array(z.string()).default([]),
+      links: z
+        .array(
+          z.object({
+            label: z.string(),
+            url: z.url(),
+          })
+        )
+        .default([]),
     }),
 });
 
