@@ -136,7 +136,9 @@ const structuredData = [
             <section>
               <h2>Entregables</h2>
               <ul>
-                {work.data.deliverables.map((item) => <li>{item}</li>)}
+                {work.data.deliverables.map((item) => (
+                  <li>{item}</li>
+                ))}
               </ul>
             </section>
           )
